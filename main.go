@@ -8,6 +8,7 @@ import (
 
 	"charm.land/fantasy"
 	"charm.land/fantasy/providers/anthropic"
+	"github.com/evgeniy-scherbina/agentv4/db"
 )
 
 var (
@@ -19,6 +20,13 @@ const (
 )
 
 func main() {
+	// Open database connection
+	database, queries, err := db.Open("agent.db")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer database.Close()
+
 	provider, err := anthropic.New(anthropic.WithAPIKey(anthropicAPIKey))
 	if err != nil {
 		log.Fatal(err)
